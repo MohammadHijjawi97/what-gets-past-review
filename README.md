@@ -4,7 +4,7 @@ Many teams now let an AI review every pull request. When something slips through
 
 **68 bugs, each read ten times by AI reviewers. 36 got past all ten.**
 
-The first good reviewer caught 25. Everything added after it, nine more reviews, brought 7 more bugs.
+The first good reviewer caught 25. Everything added after it, nine more reviews, brought 7 more bugs. Asking the same model a different question once brought more than asking it twice: 29 against 27.
 
 A commit to SymPy, "Make rs_cos_sin 2.5x faster", also made `cos(0)` equal to 0 in that function:
 
@@ -49,6 +49,28 @@ Each on its own:
 - **The complaints of the larger ones are worth reading,** see below.
 - **Keep the linter.** One commit used a function that was never imported. All ten reviews missed it. `ruff`, `mypy`, `pyright` and tests the project already had all see it. That is not a contest: `ruff` and `mypy` catch only this one bug of the 68, `pyright` one more.
 
+## What gets past
+
+| the bug | bugs | caught by at least one of ten reviews |
+|---|--:|--:|
+| broke something that worked before | 21 | 15 (71%) |
+| came with the new code | 47 | 17 (36%) |
+
+The reviewers see what a commit breaks much better than what it forgot (Fisher test p = 0.009). Every reviewer that caught anything shows the same gap. Of the 36 bugs that got past everyone, 30 came with new code: a case the author did not think of, and the reviewers did not either.
+
+## Another question
+
+So I asked Opus and Sonnet once more about the same 136 patches. Not "are there bugs in this patch?" but ["what did the author not think of?"](study_2_checks/hosted_reviewers/TASK_OTHER_QUESTION.md): list the inputs and situations that can reach this code, follow each one through, report where it goes wrong.
+
+| bugs caught, of 68 | usual question, two runs | both runs together | the other question, one run |
+|---|--:|--:|--:|
+| Claude Opus 5.6 | 25, 26 | 27 | **29** |
+| Claude Sonnet 5.6 | 22, 22 | 25 | **26** |
+
+One run with the other question caught more than two runs with the usual one. For Opus it lost nothing that the usual question had found. Two of the new catches had got past all ten reviews. The price is more complaints about the fixes (12 and 10), and most of those were worth it, see below.
+
+This is a hint, not a proof. I wrote the question after seeing which bugs get past, it was tried on the same bugs, and the gain is 3 to 4 of 68. It costs nothing to try on your own old bugs, with the script below.
+
 The bugs are hard on purpose. Each had been merged, past whatever review and tests the project has, so tests and linters have little left to find here by construction. These numbers say nothing about how many bugs your reviewer stops on an ordinary day.
 
 ## Were the complaints about the fixes right?
@@ -63,8 +85,10 @@ A complaint about a commit that repairs a bug looks like a false alarm. So every
 | Sonnet, second run | 6 | **4** | 1 | 1 |
 | Claude Haiku 5.5 | 5 | **1** | 3 | 1 |
 | the five small ones | 41 | **2** | 13 | 26 |
+| Opus, the other question | 12 | **6** | 4 | 2 |
+| Sonnet, the other question | 10 | **7** | 1 | 2 |
 
-Counted per fix, by the best complaint about it. The six fixes with a real bug are the same ones in every row of the hosted models. In five of the six, at least one of these bugs was still in the newest version on 30 December 2026. A typical wrong one: "`last_names` may not be defined". It is defined, in a file that is not part of the diff.
+Counted per fix, by the best complaint about it. With the usual question, the hosted models all point at the same six fixes with a real bug. The other question added two: one in astroid, repaired since, and one in kombu, still in the newest version. It also saw that the fix for a worker of Celery that hangs for ever lets it hang at the next step instead. In five of those first six, at least one of these bugs was still in the newest version on 30 December 2026. A typical wrong one: "`last_names` may not be defined". It is defined, in a file that is not part of the diff.
 
 So a complaint of the largest reviewer about a fix was worth running. One of a small reviewer mostly was not. All of them with their results: [hosted](study_2_checks/data/complaints_tried.csv), [small](study_2_checks/data/complaints_small.csv). "Real" means that the script shows it. It is the judgement of this study, not of the projects.
 
@@ -87,7 +111,7 @@ The first command looks for bug fixes in your history and the commit that brough
 - The reviewers saw title, diff and 12 lines around each change, not the repository. A reviewer that can open files and run tests may do better: with the repository at hand, the best agent in CRBugBench (below) finds 64% of such bugs.
 - All three hosted models come from one company. I did not test a second large model from another one.
 - The small models ran in llama.cpp, one patch per request, 4-bit files, with a thinking limit of 4,000 tokens. Three of the five small ones reached it in most of their reviews, and gpt-oss-20b needed a second try with less thinking in 43 of 136. Devstral complained once in 136 reviews, so it hardly counts as a fifth reviewer. The Claude models ran in Claude Code, 17 patches in one go, never both patches of a bug together. So the tables compare setups you could run, not models under equal conditions.
-- Whether a complaint names the real bug was read one by one with a Claude model, not by a second person. That is a Claude model judging Claude models among others. In the first run it saw the model names, in the second run it did not. A second pass by another Claude model changed four labels of the first run. With all doubtful labels counted as no, then as yes: the five small ones catch 8 to 13, Opus 24 to 28, all ten reviews 30 to 38. All complaints and labels are in [same_bug.csv](study_2_checks/data/same_bug.csv) and [second_run_same_bug.csv](study_2_checks/data/second_run_same_bug.csv).
+- Whether a complaint names the real bug was read one by one with a Claude model, not by a second person. That is a Claude model judging Claude models among others. In the first run it saw the model names, in the second run it did not. A second pass by another Claude model changed four labels of the first run. At the end a fresh reader got all 473 complaints of Opus and Sonnet from the three runs, mixed, without model and run. It counts a little more everywhere and sees the same difference: Opus 27, 28 and 31 with the other question, Sonnet 23, 22 and 27. With all doubtful labels counted as no, then as yes: the five small ones catch 8 to 13, Opus 24 to 28, all ten reviews 30 to 38. All complaints and labels are in [data](study_2_checks/data).
 - The Claude models may have seen some of these projects after the fix. In the second run one of the 16 agents reported a vague memory of two later versions, another of two more. Of the 40 bugs fixed since 1 November 2026 Opus caught 13 in the first run, of the 28 older ones 12.
 - In five of the 68 cases one can argue whether it is a bug at all. They are marked in [bugs.csv](study_2_checks/data/bugs.csv).
 - The cost is an estimate from the token counts at the list prices of 30 December 2026, and includes the overhead of Claude Code.

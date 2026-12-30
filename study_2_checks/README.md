@@ -1,4 +1,4 @@
-# Study 2: 68 bugs that were merged, eight AI reviewers, ten reviews
+# Study 2: 68 bugs that were merged, eight AI reviewers, ten reviews and another question
 
 ## How the bugs were chosen
 
@@ -16,6 +16,8 @@ The three hosted models got the same text in batches: [the task](hosted_reviewer
 
 Sonnet and Opus read everything a second time: the same task and text, shuffled with another seed, so that every patch had other neighbours. Two of these 16 agents used the shell to write or search the batch file. `second_run.py` shows what the second run adds.
 
+Then both read everything a third time with [another question](hosted_reviewers/TASK_OTHER_QUESTION.md), in the same batches as the second run. The question was written after seeing that most of the missed bugs came with new code. A few of these 16 agents said that some findings rest on what they know about a library, and one had a vague memory of the later version of one patch.
+
 ## The labels
 
 A finding counts when a developer who fixes what it describes would also have fixed the bug. `labels.py` and `labels_hosted.py` list every finding that counts, and the doubtful ones. `analyze.py` also shows the result with all doubtful labels set to no and to yes.
@@ -28,7 +30,9 @@ A finding counts when a developer who fixes what it describes would also have fi
 | `reviews.jsonl` | the 1,088 answers of the first run |
 | `same_bug.csv` | every finding on a first commit, and whether it names the bug |
 | `second_run.jsonl`, `second_run_same_bug.csv` | the same for the second run of Sonnet and Opus. These findings were labelled without seeing which model wrote them |
-| `complaints_tried.csv` | the 19 different complaints of the hosted reviewers about 14 fixes, in which run they came up, and what happened when they were tried (`try_complaints.py`) |
+| `other_question.jsonl`, `other_question_same_bug.csv` | the same for the run with the other question |
+| `blind_labels.csv` | the labels of a fresh reader (a Claude model) for all complaints of Opus and Sonnet about the first commits, mixed, without model and run. On the first two runs it agrees with the labels above in 274 of 286 |
+| `complaints_tried.csv` | the 25 different complaints of the hosted reviewers about 18 fixes, in which run they came up, and what happened when they were tried (`try_complaints.py`, `try_other_question.py`) |
 | `complaints_small.csv` | the 91 complaints of the small reviewers about 41 fixes, tried the same way (`complaints_small/`, one script per number, run on a checkout of the fix and of the commit before it). The scripts were written and judged by a Claude model |
 | `static.csv`, `existing_tests.csv` | what mypy, pyright, ruff and the project's own tests say |
 | `bug_by_check.csv`, `table.csv` | the summary, written by `analyze.py` |
