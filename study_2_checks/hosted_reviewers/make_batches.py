@@ -1,8 +1,8 @@
-"""Splits the 136 patches into batches for the large reviewer. The two sides of one bug never land in the same batch. usage: big_batches.py bugs.json OUT_DIR"""
+"""Splits the 136 patches into batches for the large reviewer. The two sides of one bug never land in the same batch. usage: make_batches.py bugs.json OUT_DIR [SEED]      the first run used seed 68, the second 2027"""
 import json, random, sys, pathlib, collections
 sys.path.insert(0, '/code'); import importlib.util
 src = open('/code/review.py').read(); ASK = src.split('ASK = """')[1].split('"""')[0]
-B = json.load(open(sys.argv[1])); O = pathlib.Path(sys.argv[2]); K = 8; R = random.Random(68); R.shuffle(B); G = collections.defaultdict(list); key = {}
+B = json.load(open(sys.argv[1])); O = pathlib.Path(sys.argv[2]); K = 8; R = random.Random(int((sys.argv[3:] or [68])[0])); R.shuffle(B); G = collections.defaultdict(list); key = {}
 P = collections.defaultdict(list)
 for b in B: P[b['repo']].append(b)
 i = 0
