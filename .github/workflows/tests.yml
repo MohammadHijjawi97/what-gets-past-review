@@ -1,0 +1,12 @@
+name: tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - run: python3 -m pip install -q --break-system-packages pytest
+      - run: python3 -m pytest -q test_your_pipeline.py

@@ -1,0 +1,79 @@
+tool,id,patch,file,line,message,names_the_bug
+ruff,alembic-1,bad,alembic/ddl/base.py,375,RUF015 Prefer `next(iter(column.foreign_keys))` over single element slice,no
+ruff,anyio-1,bad,src/anyio/_backends/_asyncio.py,1225,PLW0108 Lambda may be unnecessary; consider inlining inner function,no
+ruff,anyio-1,bad,src/anyio/_backends/_asyncio.py,1232,PLW0603 Using the global statement to update `_threadpool` is discouraged,no
+mypy,astroid-1,bad,astroid/bases.py,190,"Argument 3 to ""constraint_applies"" has incompatible type ""NodeNG""; expected ""AssignAttr | Attribute | AssignName | Name"" [arg-type]",no
+mypy,astroid-1,bad,astroid/constraint.py,425,"Argument 1 to ""parent_of"" of ""NodeNG"" has incompatible type ""NodeNG | UninferableBase | Proxy""; expected ""NodeNG | Proxy"" [arg-type]",no
+mypy,astroid-1,bad,astroid/constraint.py,492,"Item ""Assert"" of ""If | Assert"" has no attribute ""body"" [union-attr]",no
+mypy,astroid-1,bad,astroid/constraint.py,524,"Item ""None"" of ""NodeNG | None"" has no attribute ""child_sequence"" [union-attr]",no
+mypy,babel-1,good,babel/messages/extract.py,715,"Incompatible return value type (got ""str | int | float | complex | EllipsisType | None"", expected ""str | None"") [return-value]",no
+pyright,babel-1,good,babel/messages/extract.py,715,"Type ""str | bool | int | float | complex | EllipsisType | None"" is not assignable to return type ""str | None"" [reportReturnType]",no
+pyright,beets-1,bad,beets/util/lyrics.py,80,"Argument of type ""Unknown | Any | None"" cannot be assigned to parameter ""text"" of type ""str"" in function ""__init__"" [reportArgumentType]",yes
+pyright,beets-1,bad,beets/util/lyrics.py,80,"Argument of type ""Unknown | Any | None"" cannot be assigned to parameter ""translations"" of type ""list[str]"" in function ""__init__"" [reportArgumentType]",yes
+ruff,beets-1,bad,beets/util/lyrics.py,125,B905 `zip()` without an explicit `strict=` parameter,no
+ruff,beets-1,bad,beets/util/lyrics.py,131,B905 `zip()` without an explicit `strict=` parameter,no
+mypy,celery-1,good,celery/worker/request.py,730,"Item ""bool"" of ""Any | Literal[True]"" has no attribute ""get"" [union-attr]",no
+pyright,celery-2,bad,celery/backends/database/__init__.py,341,"Operator ""-"" not supported for types ""datetime"" and ""Unknown | float | None"" [reportOperatorIssue]",no
+pyright,celery-2,bad,celery/backends/database/__init__.py,343,"Operator ""-"" not supported for types ""datetime"" and ""Unknown | float | None"" [reportOperatorIssue]",no
+mypy,celery-3,good,celery/utils/functional.py,277,"Argument 1 to ""next"" has incompatible type ""Any | None""; expected ""SupportsNext[Any]"" [arg-type]",no
+pyright,celery-3,good,celery/utils/functional.py,277,"Argument of type ""map[Unknown] | None"" cannot be assigned to parameter ""i"" of type ""SupportsNext[_T@next]"" in function ""next"" [reportArgumentType]",no
+pyright,faker-1,bad,faker/providers/bank/__init__.py,59,"Cannot access attribute ""banks"" for class ""Provider*"" [reportAttributeAccessIssue]",no
+ruff,faker-2,bad,faker/providers/credit_card/zh_CN/__init__.py,10,RUF012 Mutable default value for class attribute,no
+ruff,faker-2,bad,faker/providers/credit_card/zh_CN/__init__.py,11,RUF012 Mutable default value for class attribute,no
+ruff,faker-2,bad,faker/providers/credit_card/zh_CN/__init__.py,12,RUF012 Mutable default value for class attribute,no
+ruff,faker-2,bad,faker/providers/credit_card/zh_CN/__init__.py,14,RUF012 Mutable default value for class attribute,no
+ruff,faker-3,bad,faker/providers/isbn/__init__.py,5,F811 Redefinition of unused `List` from line 1: `List` redefined here,no
+ruff,faker-3,bad,faker/providers/isbn/__init__.py,5,F811 Redefinition of unused `Tuple` from line 1: `Tuple` redefined here,no
+ruff,faker-3,bad,faker/providers/isbn/__init__.py,19,RUF012 Mutable default value for class attribute,no
+ruff,faker-3,bad,faker/providers/isbn/en_US/__init__.py,5,RUF012 Mutable default value for class attribute,no
+ruff,faker-3,bad,faker/providers/isbn/es_ES/__init__.py,4,RUF012 Mutable default value for class attribute,no
+mypy,kombu-2,good,kombu/utils/functional.py,79,"""dict[Any, Any]"" has no attribute ""move_to_end"" [attr-defined]",no
+mypy,kombu-2,good,kombu/utils/functional.py,134,"""dict[Any, Any]"" has no attribute ""move_to_end"" [attr-defined]",no
+pyright,kombu-2,good,kombu/utils/functional.py,79,"Cannot access attribute ""move_to_end"" for class ""dict[Unknown, Unknown]"" [reportAttributeAccessIssue]",no
+pyright,kombu-2,good,kombu/utils/functional.py,134,"Cannot access attribute ""move_to_end"" for class ""dict[Unknown, Unknown]"" [reportAttributeAccessIssue]",no
+pyright,llm-1,bad,llm/default_plugins/openai_models.py,594,"Cannot access attribute ""group"" for class ""FunctionType"" [reportFunctionMemberAccess]",no
+ruff,llm-1,bad,llm/default_plugins/openai_models.py,1267,"B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",no
+mypy,llm-1,good,llm/default_plugins/openai_models.py,115,"Item ""None"" of ""yaml.error.Mark | yaml._yaml.Mark | None"" has no attribute ""column"" [union-attr]",no
+mypy,llm-1,good,llm/default_plugins/openai_models.py,119,"Item ""None"" of ""yaml.error.Mark | yaml._yaml.Mark | None"" has no attribute ""index"" [union-attr]",no
+pyright,llm-1,good,llm/default_plugins/openai_models.py,115,"""column"" is not a known attribute of ""None"" [reportOptionalMemberAccess]",no
+pyright,llm-1,good,llm/default_plugins/openai_models.py,119,"""index"" is not a known attribute of ""None"" [reportOptionalMemberAccess]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,526,"""add"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,620,"""less"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,736,"""not_equal"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,1256,"""min_max"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,1275,"""sum"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-1,good,src/narwhals/_arrow/series.py,1285,"""if_else"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,621,"""is_nan"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,623,"""equal"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,627,"""max"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,627,"""subtract"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,635,"""cumulative_sum"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,636,"""not_equal"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,663,"""if_else"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+pyright,narwhals-2,bad,src/narwhals/_arrow/utils.py,663,"""is_null"" is not a known attribute of module ""pyarrow.compute"" [reportAttributeAccessIssue]",no
+ruff,networkx-3,bad,networkx/classes/reportviews.py,741,"B024 `EdgeViewABC` is an abstract base class, but it has no abstract methods or properties",no
+mypy,scrapy-1,bad,scrapy/spiders/sitemap.py,366,"Name ""urlparse_cached"" is not defined [name-defined]",yes
+mypy,scrapy-1,bad,scrapy/spiders/sitemap.py,369,"Name ""urlparse_cached"" is not defined [name-defined]",yes
+pyright,scrapy-1,bad,scrapy/spiders/sitemap.py,366,"""urlparse_cached"" is not defined [reportUndefinedVariable]",yes
+pyright,scrapy-1,bad,scrapy/spiders/sitemap.py,369,"""urlparse_cached"" is not defined [reportUndefinedVariable]",yes
+ruff,scrapy-1,bad,scrapy/spiders/sitemap.py,366,F821 Undefined name `urlparse_cached`,yes
+ruff,scrapy-1,bad,scrapy/spiders/sitemap.py,369,F821 Undefined name `urlparse_cached`,yes
+mypy,sqlite-utils-1,bad,sqlite_utils/cli.py,2614,"Incompatible types in assignment (expression has type ""None"", variable has type ""Default"") [assignment]",no
+mypy,sqlite-utils-1,bad,sqlite_utils/cli.py,3276,"Need type annotation for ""files"" (hint: ""files: set[<type>] = ..."") [var-annotated]",no
+mypy,sqlite-utils-1,bad,sqlite_utils/cli.py,3293,"Need type annotation for ""migration_sets"" (hint: ""migration_sets: list[<type>] = ..."") [var-annotated]",no
+ruff,sqlite-utils-1,bad,sqlite_utils/migrations.py,38,B009 Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.,no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1822,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1822,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1877,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1877,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1881,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1881,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1953,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+pyright,sympy-2,bad,sympy/polys/ring_series.py,1957,"""c_expr"" is possibly unbound [reportPossiblyUnboundVariable]",no
+ruff,sympy-2,bad,sympy/polys/ring_series.py,1601,B905 `zip()` without an explicit `strict=` parameter,no
+ruff,sympy-2,bad,sympy/polys/ring_series.py,1886,"B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",no
+ruff,sympy-2,bad,sympy/polys/ring_series.py,1962,"B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",no
+pyright,nox-2,bad,nox/_rattler.py,44,"Import ""rattler"" could not be resolved [reportMissingImports]",no
+ruff,sqlglot-1,good,sqlglot/dialects/doris.py,57,RUF012 Mutable default value for class attribute,no
+ruff,virtualenv-2,bad,src/virtualenv/seed/wheels/index.py,170,RUF102 Unknown rule in suppression: type-check-without-type-error,no
+ruff,virtualenv-2,bad,src/virtualenv/seed/wheels/index.py,202,RUF102 Unknown rule in suppression: suspicious-url-open-usage,no
