@@ -4,7 +4,7 @@ Many teams now let an AI review every pull request. When something slips through
 
 **68 bugs, each read ten times by AI reviewers. 36 got past all ten.**
 
-The first good reviewer caught 25. Everything added after it, nine more reviews, brought 7 more bugs. Asking the same model a different question once brought more than asking it twice: 29 against 27.
+The first good reviewer caught 25. Everything added after it, nine more reviews, brought 7 more bugs. Asking the same model a different question once brought 29, against 27 for asking the usual one twice. A hint, not a proof.
 
 A commit to SymPy, "Make rs_cos_sin 2.5x faster", also made `cos(0)` equal to 0 in that function:
 
@@ -67,7 +67,7 @@ So I asked Opus and Sonnet once more about the same 136 patches. Not "are there 
 | Claude Opus 5.6 | 25, 26 | 27 | **29** |
 | Claude Sonnet 5.6 | 22, 22 | 25 | **26** |
 
-One run with the other question caught more than two runs with the usual one. For Opus it lost nothing that the usual question had found. Two of the new catches had got past all ten reviews. The price is more complaints about the fixes (12 and 10), and most of those were worth it, see below.
+One run with the other question caught more than two runs with the usual one, but only just: with all doubtful labels counted as caught it is 31 against 32 for Opus and 28 against 29 for Sonnet. Against one usual run it is ahead either way. For Opus it lost nothing that the usual question had found. Two of the new catches had got past all ten reviews. The price is more complaints about the fixes (12 and 10), and most of those were worth it, see below.
 
 This is a hint, not a proof. I wrote the question after seeing which bugs get past, it was tried on the same bugs, and the gain is 3 to 4 of 68. It costs nothing to try on your own old bugs, with the script below.
 
